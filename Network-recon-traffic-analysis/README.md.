@@ -18,24 +18,24 @@ Demonstrates foundational network security and reconnaissance skills by performi
 
 ### Phase 1: Lab Setup & Verification
 * Connected to the TryHackMe network via OpenVPN and verified connectivity with `ping` and interface details (`ip a`, focusing on `tun0`).
-* ![VPN and Interface Verification](./screenshots/VPN-interface-check.png)
+* ![VPN and Interface Verification](./VPN-interface-check.png)
 
 ### Phase 2: Reconnaissance (Nmap)
 * Ran service and default script scans (`nmap -sV -sC`) against `10.130.156.215` and saved the output to `nmap_scan.txt`.
 * **22/tcp (SSH):** Open — OpenSSH 8.2p1 Ubuntu (Ubuntu Linux protocol 2.0)
 * **80/tcp (HTTP):** Open — Apache httpd 2.4.41 (Ubuntu), page title `"Rick is super cool"`
 * **OS Hint:** Ubuntu / Linux
-* ![Nmap Service and Script Scan](./screenshots/Nmap-scan.png)
+* ![Nmap Service and Script Scan](./Nmap-scan.png)
 
 ### Phase 3: Traffic Analysis (tcpdump & Wireshark)
 * Captured traffic across the VPN tunnel using `tcpdump` while generating test activity (`ping -c 10 10.130.156.215`), then inspected packets in Wireshark.
 * Tracked ICMP echo requests and replies between source (`192.168.154.215`) and destination (`10.130.156.215`), examining headers and TTL behavior.
-* ![Wireshark ICMP Packet Capture](./screenshots/Wireshark-icmp.png)
+* ![Wireshark ICMP Packet Capture](./Wireshark-icmp.png)
 
 ### Phase 4: ARP & DNS Enumeration
 * Checked local Layer 2 address mappings using `arp -a`.
 * Built and ran a custom Bash script using `dig +short` to automate subdomain checks, confirming active endpoints (`www`, `dev`) and filtering inactive ones.
-* ![Bash DNS Enumeration Output](./screenshots/dns-enum-output.png)
+* ![Bash DNS Enumeration Output](./dns-enum-output.png)
 
 ## 4. Key Takeaways
 * Established isolated lab access over OpenVPN and verified routing via `tun0`.
